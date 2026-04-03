@@ -1,0 +1,4 @@
+# Root .gitignore handles common Node/monorepo artifacts.
+# Keep only backend-specific generated sources here.
+
+/src/generated/prisma

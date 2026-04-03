@@ -1,0 +1,8 @@
+# Root .gitignore handles common Node/monorepo artifacts.
+# Keep only frontend package-manager specifics here.
+
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions

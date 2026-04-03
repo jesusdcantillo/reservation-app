@@ -1,0 +1,72 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id String @id @default(uuid())
+  name String
+  email String @unique
+  createdAt DateTime @default(now())
+
+  businesses Business[]
+}
+
+model Business {
+  id String @id @default(uuid())
+  name String
+  ownerId String
+  createdAt DateTime @default(now())
+
+  owner User @relation(fields: [ownerId], references: [id])
+  services Service[]
+  employees Employee[]
+  reservations Reservation[]
+}
+
+model Service {
+  id String @id @default(uuid())
+  name String
+  price Float
+  duration Int
+  businessId String
+
+  business Business @relation(fields: [businessId], references: [id])
+  reservations Reservation[]
+}
+
+model Employee {
+  id String @id @default(uuid())
+  name String
+  businessId String
+
+  business Business @relation(fields: [businessId], references: [id])
+  reservations Reservation[]
+}
+
+model Reservation {
+  id          String   @id @default(uuid())
+  customerName String
+  email       String
+  datetime    DateTime
+  status      String   @default("pending")
+
+  businessId  String
+  serviceId   String
+  employeeId  String?
+
+  business  Business @relation(fields: [businessId], references: [id])
+  service   Service  @relation(fields: [serviceId], references: [id])
+  employee  Employee? @relation(fields: [employeeId], references: [id])
+
+  createdAt DateTime @default(now())
+}
